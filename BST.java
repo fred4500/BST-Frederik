@@ -158,7 +158,7 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
     
     public int height() {
         if(rootNode == null){
-            throw new UnsupportedOperationException("No tree");
+            return 0;
         }
         return heightFrom(rootNode);
     }
@@ -350,6 +350,9 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
     }
 
     public Treeable<E> findNodeFrom(Treeable<E> node, E item){
+        if(node == null){
+            return null;
+        }
         if(node.getValue().equals(item)){
             return node;
         }
@@ -394,23 +397,25 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
         range(start.getRight(), lowBound, highBound, listOfNodes);
 
     }
-    private void pathToNode(E i, String ans, Treeable<E> node){
+    private String pathToNode(E i, String ans, Treeable<E> node){
+        if (node == null){
+            return ans;
+        }
+
         ans += node.getValue();
+
         if(node.getValue().equals(i)){
-            return;
+            return ans;
         }
         if(node.getValue().compareTo(i)<0){
-            pathToNode(i,ans,node.getRight());
-            return;
+            return pathToNode(i,ans,node.getRight());
         }
-        pathToNode(i,ans,node.getLeft());
+        return pathToNode(i,ans,node.getLeft());
     }
 
     public String pathToNode(E i)
     {
-        String ans = "";
-        pathToNode(i, ans, rootNode);
-        return ans;
+        return pathToNode(i, "", rootNode);
     }
 
     //return the number of nodes in the BST
