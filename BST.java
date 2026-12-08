@@ -88,6 +88,10 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
        if(node == null){
            throw new IllegalArgumentException(item + " not in the list");
        }
+       if(node.equals(rootNode)){
+           rootNode = null;
+           return;
+       }
        if(node.getLeft() == null && node.getRight() == null){
            Treeable<E> parrent = parentOf(node);
            if(parrent.getValue().compareTo(item) < 0){
@@ -99,17 +103,27 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
            return;
        }
        if(node.getRight() != null && node.getLeft() != null) {
-           Treeable<E> min = minValueFrom(node);
-           removeNode(min.getValue());
+           Treeable<E> min = minValueFrom(node.getRight());
+               removeNode(min.getValue());
            node.setValue(min.getValue());
            return;
        }
         Treeable<E> parrent = parentOf(node);
         if(parrent.getValue().compareTo(item) < 0){
-            parrent.setRight(null);
+            if(node.getRight() != null){
+                parrent.setRight(node.getRight());
+            }
+            else{
+                parrent.setRight(node.getLeft());
+            }
         }
         else{
-            parrent.setLeft(null);
+            if(node.getRight() != null){
+                parrent.setLeft(node.getRight());
+            }
+            else{
+                parrent.setLeft(node.getLeft());
+            }
         }
     }
     //returns parent BstNode of given BstNode.
