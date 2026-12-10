@@ -350,7 +350,7 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
         if(currentNode == null){
             return true;
         }
-        else if(Math.abs(sizeFrom(currentNode.getLeft()) - sizeFrom(currentNode.getRight()))>1){
+        else if(Math.abs(calculateLevelsFrom(currentNode.getLeft()) - calculateLevelsFrom(currentNode.getRight()))>1){
             return false;
         }
         else{
